@@ -364,6 +364,34 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 5px; }
         ::-webkit-scrollbar-thumb { background: var(--pmi-light); border-radius: 5px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--pmi-blue); }
+
+        /* Quiz Styles */
+        .quiz-container { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .quiz-question { font-size: 15px; font-weight: 600; color: var(--pmi-dark); margin-bottom: 15px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            padding: 12px 16px;
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .quiz-option:hover { border-color: var(--pmi-light); background: var(--pmi-bg); }
+        .quiz-option.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .quiz-option.incorrect { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .quiz-feedback.correct { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .quiz-feedback.incorrect { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
     </style>
 </head>
 <body>
@@ -392,11 +420,9 @@
         </aside>
 
         <main class="content-area">
-            <section class="overview-section">
-                <h3 class="overview-title">📚 PMBOK 第 8 版概览 | PMBOK 8th Edition Overview</h3>
-                <p class="overview-sub">从流程导向到原则导向的转变 | From Process-Based to Principle-Based</p>
-
-                <div class="domain-map" id="domainMap"></div>
+            <!-- 动态概览区 - 根据当前视图显示不同内容 -->
+            <section class="overview-section" id="overviewSection">
+                <!-- 内容由 JavaScript 动态生成 -->
             </section>
 
             <section class="detail-section" id="detailSection">
@@ -464,7 +490,7 @@
         const principles = [
             {
                 number: 1,
-                name: '相关方参与',
+                name: '管家',
                 nameEn: 'Stewardship',
                 icon: '🤝',
                 summary: '成为诚信、关怀和信任的管家',
@@ -478,6 +504,29 @@
                     { icon: '🤝', title: '建立信任', titleEn: 'Build Trust', desc: '言行一致，赢得信任' },
                     { icon: '📊', title: '资源管理', titleEn: 'Manage Resources', desc: '高效利用组织资源' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某软件开发项目中，项目经理李明发现项目可能延期。他没有隐瞒问题，而是：',
+                    actions: [
+                        '✅ 立即向发起人如实汇报情况（诚信行事）',
+                        '✅ 召集团队讨论解决方案，而不是指责（关怀团队）',
+                        '✅ 与相关方协商调整范围或增加资源（建立信任）',
+                        '✅ 重新分配资源优先完成核心功能（资源管理）'
+                    ],
+                    outcome: '最终项目虽然延期 1 周，但核心功能全部交付，相关方对透明度表示赞赏。'
+                },
+                quiz: {
+                    question: '以下哪项行为最符合"管家"原则？',
+                    options: [
+                        'A. 只关注自己的任务，不管团队其他人',
+                        'B. 隐瞒项目问题，避免被上级批评',
+                        'C. 如实汇报问题，带领团队共同解决',
+                        'D. 把所有责任推给团队成员'
+                    ],
+                    correct: 2,
+                    explanation: '选项 C 体现了诚信、关怀和信任的管家精神。管家原则要求项目经理对项目负责，诚实面对问题，关怀团队成员，建立信任关系。'
+                },
                 performanceDomains: ['相关方', '团队', '项目工作']
             },
             {
@@ -496,6 +545,29 @@
                     { icon: '🤲', title: '相互支持', titleEn: 'Mutual Support', desc: '互相帮助，共同成长' },
                     { icon: '🎉', title: '团队文化', titleEn: 'Team Culture', desc: '建立积极的团队规范' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某跨国项目中，团队成员分布在 3 个时区。项目经理王芳采取了以下措施：',
+                    actions: [
+                        '✅ 建立共享知识库，记录所有决策和进展（知识共享）',
+                        '✅ 每日站会轮流在不同时段举行，照顾各时区（开放沟通）',
+                        '✅ 设立"伙伴制度"，资深成员帮助新成员（相互支持）',
+                        '✅ 每周举办虚拟团队建设活动（团队文化）'
+                    ],
+                    outcome: '团队凝聚力显著提升，跨时区协作效率提高 40%。'
+                },
+                quiz: {
+                    question: '在打造协作团队环境时，以下哪项做法最有效？',
+                    options: [
+                        'A. 只让表现好的成员分享经验',
+                        'B. 建立开放沟通机制，鼓励知识共享和相互支持',
+                        'C. 要求团队成员独立工作，减少干扰',
+                        'D. 只在出现问题时才进行沟通'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了协作团队环境的核心要素：开放沟通、知识共享、相互支持。这些都是高效团队的关键特征。'
+                },
                 performanceDomains: ['团队', '开发方法', '项目工作']
             },
             {
@@ -514,6 +586,29 @@
                     { icon: '📢', title: '持续沟通', titleEn: 'Continuous Communication', desc: '保持信息畅通' },
                     { icon: '🤝', title: '管理参与', titleEn: 'Manage Engagement', desc: '调动积极性' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某企业 ERP 实施项目中，张华作为项目经理识别出 50 多个相关方。他采取了以下策略：',
+                    actions: [
+                        '✅ 创建相关方登记册，记录所有人的期望和影响力（识别）',
+                        '✅ 按影响力 - 利益矩阵分类，制定不同沟通策略（分析）',
+                        '✅ 每周向高层发送进展报告，每月召开用户座谈会（沟通）',
+                        '✅ 邀请关键用户参与需求评审和验收测试（参与）'
+                    ],
+                    outcome: '项目获得各方大力支持，上线后用户满意度达到 95%。'
+                },
+                quiz: {
+                    question: '关于相关方参与，以下哪项做法最恰当？',
+                    options: [
+                        'A. 只与项目发起人保持沟通',
+                        'B. 识别所有相关方，根据影响力制定不同的参与策略',
+                        'C. 等出现问题时再联系相关方',
+                        'D. 把所有相关方拉进一个群，统一发送信息'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了有效的相关方参与：全面识别、分类管理、差异化沟通。不同的相关方需要不同的参与方式。'
+                },
                 performanceDomains: ['相关方', '沟通', '交付']
             },
             {
@@ -532,6 +627,29 @@
                     { icon: '💰', title: '商业收益', titleEn: 'Business Benefits', desc: '关注投资回报' },
                     { icon: '✅', title: '成果验证', titleEn: 'Validate Outcomes', desc: '确认价值实现' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某产品开发项目原计划包含 20 个功能，但预算有限。项目经理李娜进行了价值分析：',
+                    actions: [
+                        '✅ 与业务方共同定义价值标准（价值定义）',
+                        '✅ 使用 MoSCoW 方法对功能进行优先级排序（价值最大化）',
+                        '✅ 砍掉 8 个低价值功能，聚焦核心需求（商业收益）',
+                        '✅ 上线后跟踪用户活跃度和转化率（成果验证）'
+                    ],
+                    outcome: '产品提前 2 周上线，核心价值指标提升 35%。'
+                },
+                quiz: {
+                    question: '在价值聚焦原则下，以下哪项决策最合理？',
+                    options: [
+                        'A. 按原计划完成所有功能，不管是否有价值',
+                        'B. 优先完成高价值功能，低价值功能可以舍弃',
+                        'C. 只做容易实现的功能',
+                        'D. 完全按照客户说的做，不进行分析'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了价值聚焦的核心思想：资源有限时，优先交付高价值成果，必要时舍弃低价值内容。'
+                },
                 performanceDomains: ['交付', '规划', '测量']
             },
             {
@@ -550,6 +668,29 @@
                     { icon: '📊', title: '系统边界', titleEn: 'System Boundaries', desc: '明确系统范围' },
                     { icon: '🔄', title: '反馈循环', titleEn: 'Feedback Loops', desc: '建立反馈机制' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某大型数字化转型项目涉及 5 个部门、12 个系统。项目经理王强运用系统思考：',
+                    actions: [
+                        '✅ 绘制系统交互图，识别所有依赖关系（整体视角）',
+                        '✅ 建立跨部门协调机制，每周同步进展（相互关联）',
+                        '✅ 明确项目边界，防止范围蔓延（系统边界）',
+                        '✅ 设置关键反馈点，及时调整方向（反馈循环）'
+                    ],
+                    outcome: '成功协调各方，避免了集成阶段常见的冲突和返工。'
+                },
+                quiz: {
+                    question: '系统思考要求项目经理如何做？',
+                    options: [
+                        'A. 只关注自己项目范围内的事情',
+                        'B. 从全局视角理解项目与组织其他系统的关联',
+                        'C. 把所有问题都推给其他部门',
+                        'D. 忽略外部环境的变化'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了系统思考的精髓：既要关注项目内部，也要理解与外部的关联和影响，从全局角度做决策。'
+                },
                 performanceDomains: ['规划', '项目工作', '不确定性']
             },
             {
@@ -568,6 +709,29 @@
                     { icon: '🗣️', title: '有效影响', titleEn: 'Influence', desc: '说服和推动改变' },
                     { icon: '🛡️', title: '服务型领导', titleEn: 'Servant Leadership', desc: '为团队服务' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '新手项目经理小陈接手一个濒临失败的项目。他展现了以下领导力行为：',
+                    actions: [
+                        '✅ 与团队共同描绘项目成功后的愿景（愿景引领）',
+                        '✅ 公开表扬每位成员的贡献，激发士气（激励他人）',
+                        '✅ 主动承担问题责任，为团队争取资源（有效影响）',
+                        '✅ 帮助团队成员解决个人困难（服务型领导）'
+                    ],
+                    outcome: '团队士气大幅提升，3 个月后项目重回正轨。'
+                },
+                quiz: {
+                    question: '关于领导力，以下哪种理解最正确？',
+                    options: [
+                        'A. 只有项目经理才能展现领导力',
+                        'B. 领导力就是发号施令，让别人干活',
+                        'C. 通过行动激励和影响他人，共同实现目标',
+                        'D. 领导力是天生的，后天无法学习'
+                    ],
+                    correct: 2,
+                    explanation: '选项 C 正确理解了领导力的本质：领导力是行为而非职位，任何人都可以通过行动展现领导力。'
+                },
                 performanceDomains: ['团队', '相关方', '项目工作']
             },
             {
@@ -586,6 +750,29 @@
                     { icon: '⚖️', title: '适度裁剪', titleEn: 'Appropriate Tailoring', desc: '不多不少刚刚好' },
                     { icon: '🔄', title: '持续调整', titleEn: 'Continuous Adjustment', desc: '随变化而调整' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '刘芳同时负责 3 个项目：一个小型内部工具、一个中型客户系统、一个大型平台升级。她进行了差异化裁剪：',
+                    actions: [
+                        '✅ 小工具项目：简化文档，每日站会沟通（情境评估）',
+                        '✅ 中型项目：标准敏捷流程，双周迭代（方法选择）',
+                        '✅ 大型项目：混合方法，详细规划 + 迭代执行（适度裁剪）',
+                        '✅ 根据项目进展持续调整方法（持续调整）'
+                    ],
+                    outcome: '三个项目均按时交付，团队没有因流程负担而抱怨。'
+                },
+                quiz: {
+                    question: '关于裁剪适配，以下哪项说法正确？',
+                    options: [
+                        'A. 所有项目都应该使用相同的标准流程',
+                        'B. 裁剪就是偷工减料，能省则省',
+                        'C. 根据项目规模、复杂度等因素灵活调整方法',
+                        'D. 一旦选定方法就不能改变'
+                    ],
+                    correct: 2,
+                    explanation: '选项 C 正确理解了裁剪适配：没有一种方法适合所有项目，需要根据具体情境灵活调整。'
+                },
                 performanceDomains: ['开发方法', '规划', '项目工作']
             },
             {
@@ -604,6 +791,29 @@
                     { icon: '✅', title: '持续验证', titleEn: 'Continuous Verification', desc: '边做边检查' },
                     { icon: '📈', title: '持续改进', titleEn: 'Continuous Improvement', desc: '不断优化' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某医疗设备软件开发项目中，质量负责人赵敏将质量融入整个过程：',
+                    actions: [
+                        '✅ 制定明确的验收标准和测试用例（质量标准）',
+                        '✅ 设计代码审查、自动化测试流程（过程设计）',
+                        '✅ 每个功能完成后立即进行测试（持续验证）',
+                        '✅ 每月分析缺陷数据，改进开发流程（持续改进）'
+                    ],
+                    outcome: '产品一次性通过 FDA 认证，客户零投诉。'
+                },
+                quiz: {
+                    question: '关于质量，以下哪种做法最符合"质量融入"原则？',
+                    options: [
+                        'A. 等所有功能开发完再统一测试',
+                        'B. 在过程设计时就考虑质量，每个环节都确保合格',
+                        'C. 靠最后的严格检查来保证质量',
+                        'D. 质量是测试人员的责任，开发人员不用管'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了质量融入的核心：质量是设计和构建进去的，不是检查出来的，每个环节都要保证质量。'
+                },
                 performanceDomains: ['交付', '项目工作', '测量']
             },
             {
@@ -622,6 +832,29 @@
                     { icon: '🎯', title: '聚焦关键', titleEn: 'Focus on Critical', desc: '抓主要矛盾' },
                     { icon: '🌀', title: '拥抱模糊', titleEn: 'Embrace Ambiguity', desc: '在不确定中前进' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某 AI 研发项目技术复杂度极高，充满不确定性。项目经理周涛采取了以下策略：',
+                    actions: [
+                        '✅ 识别技术、数据、算法三大复杂来源（识别复杂源）',
+                        '✅ 将大目标拆分为可验证的小实验（分解问题）',
+                        '✅ 优先攻克最关键的算法瓶颈（聚焦关键）',
+                        '✅ 接受部分模糊性，快速试错迭代（拥抱模糊）'
+                    ],
+                    outcome: '在 6 个月内取得技术突破，成功申请专利。'
+                },
+                quiz: {
+                    question: '面对项目复杂性，以下哪种方法最有效？',
+                    options: [
+                        'A. 逃避复杂问题，希望它自己消失',
+                        'B. 把所有问题都解决后再开始工作',
+                        'C. 识别复杂来源，分解问题，聚焦关键',
+                        'D. 增加更多人 hand，用人数解决问题'
+                    ],
+                    correct: 2,
+                    explanation: '选项 C 体现了驾驭复杂性的有效方法：识别来源、分解问题、聚焦关键、在模糊中前进。'
+                },
                 performanceDomains: ['不确定性', '规划', '交付']
             },
             {
@@ -640,6 +873,29 @@
                     { icon: '🛡️', title: '威胁应对', titleEn: 'Threat Response', desc: '规避/减轻/转移' },
                     { icon: '🎁', title: '机会利用', titleEn: 'Opportunity Exploitation', desc: '抓住正面风险' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某外包项目中，供应商突然倒闭，项目面临严重风险。项目经理吴婷迅速应对：',
+                    actions: [
+                        '✅ 立即评估影响，识别替代方案（风险识别）',
+                        '✅ 量化延期和成本影响，汇报管理层（风险分析）',
+                        '✅ 启动备用供应商，重新谈判合同（威胁应对）',
+                        '✅ 将此次事件纳入组织风险库，供未来参考（机会利用）'
+                    ],
+                    outcome: '项目仅延期 1 周，成本增加控制在 5% 以内。'
+                },
+                quiz: {
+                    question: '关于风险管理，以下哪种理解最全面？',
+                    options: [
+                        'A. 风险都是坏事，要全部消除',
+                        'B. 风险是未来的不确定性，既有威胁也有机会',
+                        'C. 等风险发生了再处理',
+                        'D. 风险管理就是买保险'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 正确理解了风险的本质：风险包含威胁（负面）和机会（正面），要主动管理两者。'
+                },
                 performanceDomains: ['不确定性', '规划', '测量']
             },
             {
@@ -658,6 +914,29 @@
                     { icon: '🌱', title: '学习成长', titleEn: 'Learning', desc: '从经验中学习' },
                     { icon: '🎯', title: '保持专注', titleEn: 'Stay Focused', desc: '不变中求变' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某团队在疫情期间面临远程办公挑战。项目经理郑凯培养了团队韧性：',
+                    actions: [
+                        '✅ 快速调整工作方式，采用在线协作工具（敏捷响应）',
+                        '✅ 定期举办心理疏导会，帮助成员缓解压力（抗挫能力）',
+                        '✅ 复盘疫情期间的经验，形成最佳实践（学习成长）',
+                        '✅ 保持项目目标不变，灵活调整实现路径（保持专注）'
+                    ],
+                    outcome: '团队不仅适应了远程办公，效率还提升了 20%。'
+                },
+                quiz: {
+                    question: '适应力和韧性对于项目团队意味着什么？',
+                    options: [
+                        'A. 遇到困难就放弃，换一个项目',
+                        'B. 在变化中快速调整，在挫折后快速恢复',
+                        'C. 坚持原计划，绝不改变',
+                        'D. 等变化过去后再继续工作'
+                    ],
+                    correct: 1,
+                    explanation: '选项 B 体现了适应力和韧性的核心：能够快速响应变化，在挫折后恢复并成长。'
+                },
                 performanceDomains: ['团队', '开发方法', '不确定性']
             },
             {
@@ -676,6 +955,29 @@
                     { icon: '📚', title: '培训赋能', titleEn: 'Training & Enablement', desc: '提供必要支持' },
                     { icon: '📈', title: '成果实现', titleEn: 'Benefits Realization', desc: '确保价值落地' }
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某公司推行新的绩效管理系统，员工抵触情绪强烈。变革负责人孙丽采取了以下措施：',
+                    actions: [
+                        '✅ 召开全员大会，解释变革的必要性和好处（变革沟通）',
+                        '✅ 邀请员工代表参与系统设计，收集反馈（相关方参与）',
+                        '✅ 组织多轮培训和一对一辅导（培训赋能）',
+                        '✅ 设置过渡期，跟踪使用情况和满意度（成果实现）'
+                    ],
+                    outcome: '新系统顺利上线，员工接受度从 30% 提升到 85%。'
+                },
+                quiz: {
+                    question: '推动变革成功的关键因素是什么？',
+                    options: [
+                        'A. 强制所有人使用新系统',
+                        'B. 只关注技术实现，不管人的感受',
+                        'C. 帮助相关方理解、接受并适应新的工作方式',
+                        'D. 等所有人都同意再开始'
+                    ],
+                    correct: 2,
+                    explanation: '选项 C 体现了变革推动的核心：项目成功不仅是交付成果，更要帮助人员顺利过渡，实现预期价值。'
+                },
                 performanceDomains: ['相关方', '交付', '测量']
             }
         ];
@@ -707,6 +1009,29 @@
                     '相关方积极参与',
                     '冲突得到妥善解决'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某软件开发项目中，项目经理识别到关键用户代表对项目成功至关重要，但初期参与度较低。项目团队主动安排定期演示会，邀请用户代表参与评审，并建立即时沟通渠道。',
+                    actions: [
+                        '✅ 识别所有关键相关方并分析其影响力和利益',
+                        '✅ 制定针对性的相关方参与策略和沟通计划',
+                        '✅ 定期组织项目演示和反馈会议',
+                        '✅ 建立透明的信息共享机制'
+                    ],
+                    outcome: '通过持续沟通和积极参与，关键相关方从被动观望转为主动支持，项目获得所需资源并顺利推进。'
+                },
+                quiz: {
+                    question: '在项目初期，项目经理应如何有效管理相关方？',
+                    options: [
+                        'A. 仅与项目发起人保持沟通',
+                        'B. 识别所有相关方并分析其期望和影响力',
+                        'C. 等到项目出现问题时再联系相关方',
+                        'D. 将所有决策权交给相关方'
+                    ],
+                    correct: 1,
+                    explanation: '相关方管理的核心是早期识别所有相关方，分析其期望、影响力和利益，制定相应的参与策略，确保持续有效的沟通。'
+                },
                 relatedPrinciples: [1, 3, 6, 12]
             },
             {
@@ -732,6 +1057,29 @@
                     '积极的工作氛围',
                     '持续的学习和成长'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某跨国项目团队成员分布在 5 个时区，初期协作效率低下。项目经理建立团队章程，明确工作规范，组织虚拟团建活动，并实施每日站会和每周 retrospectives。',
+                    actions: [
+                        '✅ 明确团队角色、职责和技能要求',
+                        '✅ 建立团队章程和共享的工作规范',
+                        '✅ 组织定期团队建设活动和知识分享',
+                        '✅ 提供持续反馈和个人发展机会'
+                    ],
+                    outcome: '团队从松散的组合转变为高效协作的整体，成员归属感和积极性显著提升，项目交付质量大幅改善。'
+                },
+                quiz: {
+                    question: '建设高绩效团队的关键要素是什么？',
+                    options: [
+                        'A. 强制团队成员加班工作',
+                        'B. 仅关注技术技能，忽略软技能',
+                        'C. 建立共享愿景、明确角色和促进协作',
+                        'D. 让团队成员各自独立工作'
+                    ],
+                    correct: 2,
+                    explanation: '高绩效团队需要建立共享愿景、明确角色职责、促进成员间协作、提供发展机会，并营造积极的工作氛围。'
+                },
                 relatedPrinciples: [1, 2, 6, 11]
             },
             {
@@ -757,6 +1105,29 @@
                     '适当的阶段检查点',
                     '灵活应对变化'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某创新产品研发项目面临高不确定性，团队评估后选择混合开发方法：核心功能采用预测型方法确保稳定性，创新功能采用敏捷迭代方式快速试错和调整。',
+                    actions: [
+                        '✅ 评估项目特点、复杂度和不确定性程度',
+                        '✅ 选择适合项目的开发方法和生命周期',
+                        '✅ 定义清晰的阶段划分和审查点',
+                        '✅ 根据项目进展灵活调整方法'
+                    ],
+                    outcome: '混合方法既保证了核心功能的稳定交付，又允许创新功能快速迭代，最终产品成功满足市场需求。'
+                },
+                quiz: {
+                    question: '选择项目开发方法时，应考虑哪些因素？',
+                    options: [
+                        'A. 只选择最流行的方法',
+                        'B. 仅根据项目经理的偏好决定',
+                        'C. 评估项目特点、不确定性和相关方需求',
+                        'D. 始终使用预测型方法'
+                    ],
+                    correct: 2,
+                    explanation: '开发方法的选择应基于项目特点、需求确定性、技术复杂度、相关方偏好和组织能力等因素综合考量。'
+                },
                 relatedPrinciples: [5, 7, 9, 11]
             },
             {
@@ -782,6 +1153,29 @@
                     '清晰的角色和职责',
                     '充分的风险准备'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某大型基础设施项目在规划阶段投入充分时间，团队制定了详细的项目管理计划，包括范围、进度、成本、质量、资源等各方面的规划，并预留了应急储备。',
+                    actions: [
+                        '✅ 定义清晰的项目范围和目标',
+                        '✅ 制定详细的进度和成本估算',
+                        '✅ 规划资源需求和采购策略',
+                        '✅ 识别风险并制定应对计划'
+                    ],
+                    outcome: '全面的规划使项目在执行过程中有据可依，即使遇到变更和风险，也能迅速调整，最终按时按预算交付。'
+                },
+                quiz: {
+                    question: '项目规划的主要目的是什么？',
+                    options: [
+                        'A. 制定一份完美不变的计划',
+                        'B. 尽可能延长规划时间',
+                        'C. 制定全面且可行的计划，指导项目执行',
+                        'D. 仅关注进度和成本规划'
+                    ],
+                    correct: 2,
+                    explanation: '项目规划的目的是制定全面且可行的计划，为项目执行提供指导，同时保持一定的灵活性以应对变化。'
+                },
                 relatedPrinciples: [4, 5, 7, 10]
             },
             {
@@ -807,6 +1201,29 @@
                     '变更的正确实施',
                     '完整的项目记录'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某系统集成项目在执行阶段，团队严格按照项目管理计划执行工作，通过每日站会协调资源，建立变更控制流程管理变更，并保持完整的项目文档。',
+                    actions: [
+                        '✅ 按计划执行项目活动并跟踪进度',
+                        '✅ 有效管理和协调各类资源',
+                        '✅ 通过变更控制流程实施变更',
+                        '✅ 维护完整的项目文档和记录'
+                    ],
+                    outcome: '高效的工作执行确保了项目按计划推进，资源得到充分利用，变更得到妥善管理，项目状态透明可控。'
+                },
+                quiz: {
+                    question: '项目工作执行阶段，项目经理应重点关注什么？',
+                    options: [
+                        'A. 仅关注可交付成果的完成',
+                        'B. 按计划执行工作、协调资源、管理变更',
+                        'C. 忽略项目文档，专注于执行',
+                        'D. 避免任何变更发生'
+                    ],
+                    correct: 1,
+                    explanation: '项目工作执行需要按计划开展工作，有效协调资源，通过正式流程管理变更，并保持完整的项目记录。'
+                },
                 relatedPrinciples: [1, 2, 6, 8]
             },
             {
@@ -832,6 +1249,29 @@
                     '相关方验收通过',
                     '价值目标实现'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某电商系统升级项目中，团队明确了项目范围，建立了质量检查清单，每个功能模块完成后都进行质量评审和用户验收，确保交付物符合要求并实现业务价值。',
+                    actions: [
+                        '✅ 明确管理项目范围和需求',
+                        '✅ 建立质量标准并进行质量检查',
+                        '✅ 及时获取相关方验收和批准',
+                        '✅ 管理范围变更以确保价值交付'
+                    ],
+                    outcome: '通过严格的范围和质量控制，所有可交付成果均一次性通过验收，系统上线后成功提升了 30% 的交易处理能力。'
+                },
+                quiz: {
+                    question: '确保项目成功交付的关键是什么？',
+                    options: [
+                        'A. 尽快完成所有工作，不考虑质量',
+                        'B. 满足范围和质量要求，获得验收并实现价值',
+                        'C. 只关注技术实现，忽略相关方验收',
+                        'D. 不断扩大项目范围'
+                    ],
+                    correct: 1,
+                    explanation: '成功交付需要完成项目范围，确保质量达标，获得相关方验收，并最终实现预期的业务价值。'
+                },
                 relatedPrinciples: [3, 4, 8, 12]
             },
             {
@@ -857,6 +1297,29 @@
                     '可靠的趋势预测',
                     '有效的纠正行动'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某建设项目团队建立了包含进度偏差、成本偏差、质量指标等在内的 KPI 体系，每周收集数据生成状态报告，通过挣值分析预测项目结果并及时采取纠正措施。',
+                    actions: [
+                        '✅ 定义关键绩效指标 (KPI) 和测量方法',
+                        '✅ 定期收集和分析项目数据',
+                        '✅ 生成准确的状态报告和预测',
+                        '✅ 基于数据推荐并实施纠正措施'
+                    ],
+                    outcome: '通过持续的测量和监控，项目团队能够及时发现问题并采取纠正措施，最终项目成本偏差控制在 5% 以内。'
+                },
+                quiz: {
+                    question: '项目测量绩效域的主要活动包括什么？',
+                    options: [
+                        'A. 仅在项目结束时进行评估',
+                        'B. 定义指标、收集数据、报告状态、预测结果',
+                        'C. 只关注成本数据，忽略其他指标',
+                        'D. 收集数据但不进行分析'
+                    ],
+                    correct: 1,
+                    explanation: '测量绩效域包括定义关键绩效指标、收集分析数据、报告项目状态、预测结果并在需要时采取纠正措施。'
+                },
                 relatedPrinciples: [4, 8, 10, 12]
             },
             {
@@ -882,6 +1345,29 @@
                     '最小化的威胁影响',
                     '最大化的机会利用'
                 ],
+                example: {
+                    title: '实际案例',
+                    titleEn: 'Real-world Example',
+                    scenario: '某新产品开发项目面临技术不确定性，团队系统地识别了技术、市场、供应链等风险，对高优先级风险制定了应对策略，并持续监控风险触发因素。',
+                    actions: [
+                        '✅ 系统地识别风险和不确定性来源',
+                        '✅ 分析风险的概率和影响并确定优先级',
+                        '✅ 制定威胁规避和机会利用策略',
+                        '✅ 持续监控风险并实施应对措施'
+                    ],
+                    outcome: '通过主动的风险管理，项目成功规避了重大技术风险，并抓住了市场变化带来的新机会，产品提前 2 周上市。'
+                },
+                quiz: {
+                    question: '如何有效应对项目中的不确定性？',
+                    options: [
+                        'A. 忽略不确定性，按计划执行',
+                        'B. 仅关注威胁，忽略机会',
+                        'C. 识别、分析并制定应对策略，持续监控',
+                        'D. 等风险发生后再处理'
+                    ],
+                    correct: 2,
+                    explanation: '有效应对不确定性需要主动识别风险、分析概率和影响、制定应对策略（包括威胁应对和机会利用），并持续监控。'
+                },
                 relatedPrinciples: [5, 9, 10, 11]
             }
         ];
@@ -1523,6 +2009,7 @@
                 );
             });
             renderContentList();
+            renderOverview();
             document.getElementById('detailSection').innerHTML = getWelcomeHTML();
         }
 
@@ -1659,6 +2146,34 @@
                             }).join('')}
                         </div>
                     </div>
+
+                    ${p.example ? `
+                    <div class="template-section">
+                        <h4>💼 实际案例 | Real-world Example</h4>
+                        <div style="background:#fffbe6;padding:20px;border-radius:8px;border:1px solid #ffe58f">
+                            <p style="margin-bottom:12px;font-weight:600;color:var(--pmi-dark)">${p.example.scenario}</p>
+                            <div style="margin-bottom:12px">
+                                ${p.example.actions.map(a => `<div style="margin:8px 0;font-size:13px">${a}</div>`).join('')}
+                            </div>
+                            <div style="color:var(--pmi-green);font-weight:600;font-size:13px">📊 ${p.example.outcome}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    ${p.quiz ? `
+                    <div class="template-section">
+                        <h4>📝 自测题目 | Quiz</h4>
+                        <div class="quiz-container" data-correct="${p.quiz.correct}">
+                            <div class="quiz-question">${p.quiz.question}</div>
+                            <div class="quiz-options">
+                                ${p.quiz.options.map((opt, i) => `
+                                    <button class="quiz-option" onclick="checkAnswer(this, ${i}, ${p.quiz.correct}, '${p.quiz.explanation.replace(/'/g, "\\'")}')">${opt}</button>
+                                `).join('')}
+                            </div>
+                            <div class="quiz-feedback" style="display:none"></div>
+                        </div>
+                    </div>
+                    ` : ''}
                 </div>
             `;
         }
@@ -1719,6 +2234,34 @@
                             }).join('')}
                         </div>
                     </div>
+
+                    ${d.example ? `
+                    <div class="template-section">
+                        <h4>💼 实际案例 | Real-world Example</h4>
+                        <div style="background:#fffbe6;padding:20px;border-radius:8px;border:1px solid #ffe58f">
+                            <p style="margin-bottom:12px;font-weight:600;color:var(--pmi-dark)">${d.example.scenario}</p>
+                            <div style="margin-bottom:12px">
+                                ${d.example.actions.map(a => `<div style="margin:8px 0;font-size:13px">${a}</div>`).join('')}
+                            </div>
+                            <div style="color:var(--pmi-green);font-weight:600;font-size:13px">📊 ${d.example.outcome}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    ${d.quiz ? `
+                    <div class="template-section">
+                        <h4>📝 自测题目 | Quiz</h4>
+                        <div class="quiz-container" data-correct="${d.quiz.correct}">
+                            <div class="quiz-question">${d.quiz.question}</div>
+                            <div class="quiz-options">
+                                ${d.quiz.options.map((opt, i) => `
+                                    <button class="quiz-option" onclick="checkAnswer(this, ${i}, ${d.quiz.correct}, '${d.quiz.explanation.replace(/'/g, "\\'")}')">${opt}</button>
+                                `).join('')}
+                            </div>
+                            <div class="quiz-feedback" style="display:none"></div>
+                        </div>
+                    </div>
+                    ` : ''}
                 </div>
             `;
         }
@@ -1828,32 +2371,9 @@
                             : '40 个流程按 5 个焦点领域组织，涵盖项目从启动到收尾的全过程<br>40 Processes organized by 5 Focus Areas, covering the entire project lifecycle'
                         }
                     </p>
-                    <div class="welcome-features">
-                        ${currentView === 'principles'
-                            ? principles.slice(0, 4).map(p => `
-                                <div class="feature-item">
-                                    <div class="feature-icon">${p.icon}</div>
-                                    <div class="feature-title">原则 ${p.number}</div>
-                                    <div class="feature-desc">${p.name}</div>
-                                </div>
-                              `).join('')
-                            : currentView === 'domains'
-                            ? performanceDomains.slice(0, 4).map(d => `
-                                <div class="feature-item">
-                                    <div class="feature-icon">${d.icon}</div>
-                                    <div class="feature-title">绩效域 ${d.number}</div>
-                                    <div class="feature-desc">${d.name}</div>
-                                </div>
-                              `).join('')
-                            : processes.filter(p => p.focusArea === '启动' || p.focusArea === '规划').slice(0, 4).map(p => `
-                                <div class="feature-item">
-                                    <div class="feature-icon">${p.icon}</div>
-                                    <div class="feature-title">${p.focusArea}</div>
-                                    <div class="feature-desc">${p.name}</div>
-                                </div>
-                              `).join('')
-                        }
-                    </div>
+                    <p class="welcome-desc" style="margin-top:15px;color:#666;font-size:14px">
+                        👈 请点击左侧导航查看详情
+                    </p>
                 </div>
             `;
         }
@@ -1863,9 +2383,92 @@
             document.getElementById('modalOverlay').classList.remove('active');
         }
 
+        // 渲染智能概览区 - 根据当前视图显示不同内容
+        function renderOverview() {
+            const container = document.getElementById('overviewSection');
+
+            if (currentView === 'principles') {
+                // 原则视图：显示 12 原则概览
+                container.innerHTML = `
+                    <h3 class="overview-title">📘 12 项项目管理原则 | 12 Project Management Principles</h3>
+                    <p class="overview-sub">指导项目管理人员的行为和决策 | Guiding project manager behaviors and decisions</p>
+                    <div class="domain-map" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+                        ${principles.map(p => `
+                            <div class="domain-card" onclick="selectPrinciple(${p.number})" style="cursor:pointer">
+                                <div class="domain-icon" style="font-size:32px">${p.icon}</div>
+                                <div class="domain-name-cn" style="font-size:13px">原则${p.number}: ${p.name}</div>
+                                <div class="domain-name-en" style="font-size:11px">${p.nameEn}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentView === 'domains') {
+                // 绩效域视图：显示 8 域地图
+                container.innerHTML = `
+                    <h3 class="overview-title">🌐 8 个绩效域 | 8 Performance Domains</h3>
+                    <p class="overview-sub">项目绩效的关键领域 | Key areas of project performance</p>
+                    <div class="domain-map" id="domainMap">
+                        ${performanceDomains.map(d => `
+                            <div class="domain-card" onclick="selectDomain(${d.number})">
+                                <div class="domain-icon">${d.icon}</div>
+                                <div class="domain-name-cn">${d.name}</div>
+                                <div class="domain-name-en">${d.nameEn}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                // 流程视图：显示 5 个焦点领域
+                const focusAreaInfo = {
+                    '启动': { icon: '🚀', desc: '项目启动 | Initiating', count: 2, color: '#005A9D' },
+                    '规划': { icon: '📋', desc: '详细规划 | Planning', count: 19, color: '#2E8B57' },
+                    '执行': { icon: '⚡', desc: '执行工作 | Executing', count: 9, color: '#D4AF37' },
+                    '监控': { icon: '📈', desc: '监控过程 | Monitoring & Controlling', count: 10, color: '#C71585' },
+                    '收尾': { icon: '✅', desc: '项目收尾 | Closing', count: 1, color: '#00FA9A' }
+                };
+                container.innerHTML = `
+                    <h3 class="overview-title">🔄 40 个流程 | 40 Processes</h3>
+                    <p class="overview-sub">按 5 个焦点领域组织 | Organized by 5 Focus Areas</p>
+                    <div class="domain-map" style="grid-template-columns:repeat(5,1fr);gap:15px">
+                        ${Object.entries(focusAreaInfo).map(([name, info]) => `
+                            <div class="domain-card" style="background:linear-gradient(135deg,${info.color}20,${info.color}40);border:2px solid ${info.color}">
+                                <div class="domain-icon" style="font-size:36px">${info.icon}</div>
+                                <div class="domain-name-cn" style="font-size:14px;font-weight:600;color:${info.color}">${name}</div>
+                                <div class="domain-name-en" style="font-size:11px">${info.desc}</div>
+                                <div style="margin-top:10px;text-align:center;font-size:20px;font-weight:bold;color:${info.color}">${info.count}<span style="font-size:12px">个流程</span></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        // 检查答案
+        function checkAnswer(button, selectedIndex, correctIndex, explanation) {
+            const container = button.closest('.quiz-container');
+            const options = container.querySelectorAll('.quiz-option');
+            const feedback = container.querySelector('.quiz-feedback');
+
+            // 禁用所有选项
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            // 显示正确答案
+            options[correctIndex].classList.add('correct');
+
+            // 如果选错了，显示错误
+            if (selectedIndex !== correctIndex) {
+                button.classList.add('incorrect');
+            }
+
+            // 显示反馈
+            feedback.textContent = (selectedIndex === correctIndex ? '✅ 正确！' : '❌ 错误。') + ' ' + explanation;
+            feedback.classList.add(selectedIndex === correctIndex ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+        }
+
         // 初始化
         renderContentList();
-        renderDomainMap();
+        renderOverview();
     </script>
 </body>
 </html>
