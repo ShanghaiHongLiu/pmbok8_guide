@@ -281,7 +281,7 @@
             align-items: center;
             backdrop-filter: blur(3px);
         }
-        .modal-overlay.active { display: flex; }
+        .modal-overlay.active, .modal-overlay[style*="display: block"] { display: flex !important; }
         .modal-content {
             background: var(--white);
             border-radius: 12px;
@@ -290,10 +290,19 @@
             overflow-y: auto;
             width: 90%;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
         }
         .modal-header {
             background: linear-gradient(135deg, var(--pmi-dark), var(--pmi-blue));
             color: var(--white);
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px 12px 0 0;
+            cursor: move;
+            user-select: none;
+        }
             padding: 18px 25px;
             display: flex;
             justify-content: space-between;
@@ -1437,7 +1446,7 @@
                 outputs: ['相关方登记册', '变更请求'],
                 performanceDomain: '相关方'
             },
-            // ==================== 2. 规划领域 (Planning) - 19 个流程 ====================
+            // ==================== 2. 规划领域 (Planning) - 20 个流程 ====================
             {
                 number: 3,
                 focusArea: '规划',
@@ -1723,9 +1732,24 @@
                 outputs: ['变更请求', '项目文件更新'],
                 performanceDomain: '规划'
             },
-            // ==================== 3. 执行领域 (Executing) - 9 个流程 ====================
             {
                 number: 22,
+                focusArea: '规划',
+                focusAreaEn: 'Planning',
+                name: '规划相关方参与',
+                nameEn: 'Plan Stakeholder Engagement',
+                icon: '🤝',
+                color: '#1E90FF',
+                description: '规划相关方参与是基于对相关方需求、利益、潜在影响及相关方参与程度的分析，制定管理策略和行动计划的过程。',
+                descriptionEn: 'Plan Stakeholder Engagement is the process of developing approaches to involve project stakeholders based on their needs, expectations, interests, and potential impact on project success.',
+                inputs: ['项目管理计划', '项目文件', '事业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '决策', '数据表现', '会议'],
+                outputs: ['相关方参与计划', '项目文件更新'],
+                performanceDomain: '相关方'
+            },
+            // ==================== 3. 执行领域 (Executing) - 8 个流程 ====================
+            {
+                number: 23,
                 focusArea: '执行',
                 focusAreaEn: 'Executing',
                 name: '指导与管理项目工作',
@@ -1737,21 +1761,6 @@
                 inputs: ['项目管理计划', '项目文件', '批准的变更请求', '事业环境因素', '组织过程资产'],
                 tools: ['专家判断', '项目管理信息系统', '会议'],
                 outputs: ['可交付成果', '工作绩效数据', '问题日志', '变更请求', '项目文件更新'],
-                performanceDomain: '项目工作'
-            },
-            {
-                number: 23,
-                focusArea: '执行',
-                focusAreaEn: 'Executing',
-                name: '管理项目知识',
-                nameEn: 'Manage Project Knowledge',
-                icon: '📚',
-                color: '#0077C8',
-                description: '管理项目知识是使用现有知识并生成新知识，以实现项目目标并使组织从中受益的过程。',
-                descriptionEn: 'Manage Project Knowledge is the process of using existing knowledge and creating new knowledge to achieve the projects objectives and contribute to organizational learning.',
-                inputs: ['项目管理计划', '项目文件', '事业环境因素', '组织过程资产'],
-                tools: ['专家判断', '知识管理', '信息管理', '人际关系与团队技能'],
-                outputs: ['经验教训登记册', '项目文件更新'],
                 performanceDomain: '项目工作'
             },
             {
@@ -1995,24 +2004,10 @@
                 outputs: ['工作绩效信息', '变更请求', '项目管理计划更新', '项目文件更新'],
                 performanceDomain: '相关方'
             },
-            {
-                number: 40,
-                focusArea: '监控',
-                focusAreaEn: 'Monitoring & Controlling',
-                name: '控制风险',
-                nameEn: 'Monitor Risks',
-                icon: '⚡',
-                color: '#8A2BE2',
-                description: '监督风险是在整个项目中实施风险应对计划、跟踪已识别风险、识别新风险、评估风险有效性并评估风险管理过程有效性的过程。',
-                descriptionEn: 'Monitor Risks is the process of monitoring the implementation of agreed-upon risk response plans, tracking identified risks, identifying and analyzing new risks, and evaluating risk process effectiveness.',
-                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '工作绩效报告'],
-                tools: ['专家判断', '数据分析', '技术绩效分析', '储备分析', '风险审计', '风险再评估', '会议'],
-                outputs: ['工作绩效信息', '变更请求', '项目管理计划更新', '项目文件更新'],
-                performanceDomain: '不确定性'
-            },
+            // 注意：PMBOK 第 8 版中，"控制风险"流程已不再作为独立的监控流程存在
             // ==================== 5. 收尾领域 (Closing) - 1 个流程 ====================
             {
-                number: 41,
+                number: 40,
                 focusArea: '收尾',
                 focusAreaEn: 'Closing',
                 name: '结束项目或阶段',
@@ -2451,9 +2446,9 @@
                 // 流程视图：显示 5 个焦点领域
                 const focusAreaInfo = {
                     '启动': { icon: '🚀', desc: '项目启动 | Initiating', count: 2, color: '#005A9D' },
-                    '规划': { icon: '📋', desc: '详细规划 | Planning', count: 19, color: '#2E8B57' },
-                    '执行': { icon: '⚡', desc: '执行工作 | Executing', count: 9, color: '#D4AF37' },
-                    '监控': { icon: '📈', desc: '监控过程 | Monitoring & Controlling', count: 10, color: '#C71585' },
+                    '规划': { icon: '📋', desc: '详细规划 | Planning', count: 20, color: '#2E8B57' },
+                    '执行': { icon: '⚡', desc: '执行工作 | Executing', count: 8, color: '#D4AF37' },
+                    '监控': { icon: '📈', desc: '监控过程 | Monitoring & Controlling', count: 9, color: '#C71585' },
                     '收尾': { icon: '✅', desc: '项目收尾 | Closing', count: 1, color: '#00FA9A' }
                 };
                 container.innerHTML = `
@@ -2942,11 +2937,55 @@
             document.getElementById('caseModalOverlay').style.display = 'none';
         }
 
+        // 模态框拖动功能
+        function makeDraggable(overlayId, headerSelector) {
+            const overlay = document.getElementById(overlayId);
+            let isDragging = false;
+            let startX, startY, startLeft, startTop;
+
+            overlay.addEventListener('mousedown', (e) => {
+                if (e.target.closest(headerSelector)) {
+                    isDragging = true;
+                    const content = overlay.querySelector('.modal-content');
+                    const rect = content.getBoundingClientRect();
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    startLeft = rect.left;
+                    startTop = rect.top;
+                    e.preventDefault();
+                }
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const content = overlay.querySelector('.modal-content');
+                    const deltaX = e.clientX - startX;
+                    const deltaY = e.clientY - startY;
+                    content.style.position = 'fixed';
+                    content.style.left = startLeft + deltaX + 'px';
+                    content.style.top = startTop + deltaY + 'px';
+                    content.style.right = 'auto';
+                    content.style.bottom = 'auto';
+                    e.preventDefault();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+        }
+
         // 点击模态框外部关闭
         window.onclick = function(event) {
             if (event.target.id === 'agileModalOverlay') closeAgileModal();
             if (event.target.id === 'caseModalOverlay') closeCaseModal();
         }
+
+        // 初始化拖动功能
+        setTimeout(() => {
+            makeDraggable('agileModalOverlay', '.modal-header');
+            makeDraggable('caseModalOverlay', '.modal-header');
+        }, 100);
 
         // 初始化
         renderContentList();

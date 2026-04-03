@@ -27,8 +27,8 @@ PMBOK 第 8 版采用全新的组织结构：
 #### 5 个焦点领域 (Focus Areas)
 
 1. **启动 (Initiating)** - 2 个流程
-2. **规划 (Planning)** - 19 个流程
-3. **执行 (Executing)** - 9 个流程
+2. **规划 (Planning)** - 20 个流程
+3. **执行 (Executing)** - 8 个流程
 4. **监控 (Monitoring & Controlling)** - 9 个流程
 5. **收尾 (Closing)** - 1 个流程
 
@@ -64,7 +64,7 @@ PMBOK 第 8 版采用全新的组织结构：
 - 制定项目章程 (Develop Project Charter)
 - 识别相关方 (Identify Stakeholders)
 
-**2. 规划领域 (19 个)**:
+**2. 规划领域 (20 个)**:
 - 制定项目管理计划 (Develop Project Management Plan)
 - 收集需求 (Collect Requirements)
 - 定义范围 (Define Scope)
@@ -84,10 +84,10 @@ PMBOK 第 8 版采用全新的组织结构：
 - 实施定性风险分析 (Perform Qualitative Risk Analysis)
 - 实施定量风险分析 (Perform Quantitative Risk Analysis)
 - 规划风险应对 (Plan Risk Responses)
+- 规划相关方参与 (Plan Stakeholder Engagement)
 
-**3. 执行领域 (9 个)**:
+**3. 执行领域 (8 个)**:
 - 指导与管理项目工作 (Direct and Manage Project Work)
-- 管理项目知识 (Manage Project Knowledge)
 - 获取资源 (Acquire Resources)
 - 建设团队 (Develop Team)
 - 管理团队 (Manage Team)
@@ -96,7 +96,7 @@ PMBOK 第 8 版采用全新的组织结构：
 - 实施采购 (Conduct Procurements)
 - 管理相关方参与 (Manage Stakeholder Engagement)
 
-**4. 监控领域 (10 个)**:
+**4. 监控领域 (9 个)**:
 - 监控项目工作 (Monitor and Control Project Work)
 - 实施整体变更控制 (Perform Integrated Change Control)
 - 确认范围 (Validate Scope)
@@ -106,7 +106,6 @@ PMBOK 第 8 版采用全新的组织结构：
 - 控制质量 (Control Quality)
 - 控制沟通 (Monitor Communications)
 - 监督相关方参与 (Monitor Stakeholder Engagement)
-- 控制风险 (Monitor Risks)
 
 **5. 收尾领域 (1 个)**:
 - 结束项目或阶段 (Close Project or Phase)
