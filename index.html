@@ -403,6 +403,14 @@
                 <div class="logo-sub">项目管理知识体系指南 (第 8 版) | A Guide to the Project Management Body of Knowledge (8th Ed.)</div>
             </div>
         </div>
+        <div style="display:flex;gap:10px">
+            <button onclick="openAgileModal()" style="background:#10b981;color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:6px">
+                🔄 敏捷/混合
+            </button>
+            <button onclick="openCaseModal()" style="background:#8b5cf6;color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:6px">
+                📚 案例分析
+            </button>
+        </div>
     </header>
 
     <div class="main-container">
@@ -466,6 +474,28 @@
                 <button class="modal-close" onclick="closeModal">×</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Agile Modal -->
+    <div class="modal-overlay" id="agileModalOverlay" style="display:none">
+        <div class="modal-content" style="max-width:1100px">
+            <div class="modal-header" style="background:linear-gradient(135deg, #10b981, #059669)">
+                <h3>🔄 敏捷/混合方法 | Agile & Hybrid Approaches</h3>
+                <button class="modal-close" onclick="closeAgileModal()">×</button>
+            </div>
+            <div class="modal-body" id="agileModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Case Study Modal -->
+    <div class="modal-overlay" id="caseModalOverlay" style="display:none">
+        <div class="modal-content" style="max-width:1200px">
+            <div class="modal-header" style="background:linear-gradient(135deg, #8b5cf6, #7c3aed)">
+                <h3>📚 案例分析 | Case Studies</h3>
+                <button class="modal-close" onclick="closeCaseModal()">×</button>
+            </div>
+            <div class="modal-body" id="caseModalBody"></div>
         </div>
     </div>
 
@@ -2464,6 +2494,458 @@
             feedback.textContent = (selectedIndex === correctIndex ? '✅ 正确！' : '❌ 错误。') + ' ' + explanation;
             feedback.classList.add(selectedIndex === correctIndex ? 'correct' : 'incorrect');
             feedback.style.display = 'block';
+        }
+
+        // =====================================================
+        // 敏捷/混合方法数据
+        // =====================================================
+        const agileApproaches = [
+            {
+                title: '敏捷宣言',
+                titleEn: 'Agile Manifesto',
+                icon: '📜',
+                content: `
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px">
+                        <div style="background:#f0fdf4;padding:20px;border-radius:8px;border-left:4px solid #10b981">
+                            <h4 style="color:#059669;margin-bottom:10px">四项价值</h4>
+                            <ul style="list-style:none;padding:0;font-size:13px;line-height:2">
+                                <li>✅ <strong>个体和互动</strong> 胜过 流程和工具</li>
+                                <li>✅ <strong>可工作的软件</strong> 胜过 详尽的文档</li>
+                                <li>✅ <strong>客户协作</strong> 胜过 合同谈判</li>
+                                <li>✅ <strong>响应变化</strong> 胜过 遵循计划</li>
+                            </ul>
+                        </div>
+                        <div style="background:#f0f7ff;padding:20px;border-radius:8px;border-left:4px solid #3b82f6">
+                            <h4 style="color:#2563eb;margin-bottom:10px">十二原则</h4>
+                            <ul style="list-style:none;padding:0;font-size:13px;line-height:1.8">
+                                <li>• 最高优先级是满足客户需求</li>
+                                <li>• 欢迎需求变更</li>
+                                <li>• 频繁交付可工作的软件</li>
+                                <li>• 业务人员和开发人员必须协作</li>
+                                <li>• 激发个体潜能，信任他们</li>
+                                <li>• 面对面沟通最有效</li>
+                                <li>• 可工作的软件是进度的首要度量</li>
+                                <li>• 促进可持续发展</li>
+                                <li>• 关注技术卓越和良好设计</li>
+                                <li>• 简化——最大化未完成工作量的艺术</li>
+                                <li>• 自组织团队产生最佳架构</li>
+                                <li>• 定期反思如何更有效</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: 'Scrum 框架',
+                titleEn: 'Scrum Framework',
+                icon: '🏉',
+                content: `
+                    <div style="margin-top:15px">
+                        <h4 style="color:#059669;margin-bottom:15px">三个角色</h4>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px">
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;text-align:center">
+                                <div style="font-size:32px;margin-bottom:8px">👤</div>
+                                <div style="font-weight:600;color:#059669">Product Owner</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">产品负责人</div>
+                            </div>
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;text-align:center">
+                                <div style="font-size:32px;margin-bottom:8px">👥</div>
+                                <div style="font-weight:600;color:#059669">Scrum Master</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">敏捷教练</div>
+                            </div>
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;text-align:center">
+                                <div style="font-size:32px;margin-bottom:8px">💻</div>
+                                <div style="font-weight:600;color:#059669">开发团队</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">3-9 人跨职能团队</div>
+                            </div>
+                        </div>
+                        <h4 style="color:#059669;margin-bottom:15px">四个仪式</h4>
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
+                            <div style="background:#f0f7ff;padding:12px;border-radius:8px;border:1px solid #bfdbfe">
+                                <div style="font-weight:600;color:#1d4ed8">Sprint 计划</div>
+                                <div style="font-size:11px;color:#666">计划迭代内容</div>
+                            </div>
+                            <div style="background:#f0f7ff;padding:12px;border-radius:8px;border:1px solid #bfdbfe">
+                                <div style="font-weight:600;color:#1d4ed8">每日站会</div>
+                                <div style="font-size:11px;color:#666">15 分钟同步</div>
+                            </div>
+                            <div style="background:#f0f7ff;padding:12px;border-radius:8px;border:1px solid #bfdbfe">
+                                <div style="font-weight:600;color:#1d4ed8">Sprint 评审</div>
+                                <div style="font-size:11px;color:#666">演示成果</div>
+                            </div>
+                            <div style="background:#f0f7ff;padding:12px;border-radius:8px;border:1px solid #bfdbfe">
+                                <div style="font-weight:600;color:#1d4ed8">回顾会</div>
+                                <div style="font-size:11px;color:#666">持续改进</div>
+                            </div>
+                        </div>
+                        <h4 style="color:#059669;margin-bottom:15px">三个工件</h4>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+                            <div style="background:#fef3c7;padding:12px;border-radius:8px;border:1px solid #fcd34d">
+                                <div style="font-weight:600;color:#b45309">产品待办列表</div>
+                                <div style="font-size:11px;color:#666">Product Backlog</div>
+                            </div>
+                            <div style="background:#fef3c7;padding:12px;border-radius:8px;border:1px solid #fcd34d">
+                                <div style="font-weight:600;color:#b45309">Sprint 待办列表</div>
+                                <div style="font-size:11px;color:#666">Sprint Backlog</div>
+                            </div>
+                            <div style="background:#fef3c7;padding:12px;border-radius:8px;border:1px solid #fcd34d">
+                                <div style="font-weight:600;color:#b45309">增量</div>
+                                <div style="font-size:11px;color:#666">Increment</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: 'Kanban 看板',
+                titleEn: 'Kanban Board',
+                icon: '📋',
+                content: `
+                    <div style="margin-top:15px">
+                        <h4 style="color:#059669;margin-bottom:15px">核心实践</h4>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px">
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">🎯</div>
+                                <div style="font-weight:600;color:#7c3aed">可视化工作流</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">让工作一目了然</div>
+                            </div>
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">⚖️</div>
+                                <div style="font-weight:600;color:#7c3aed">限制在制品</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">WIP Limit</div>
+                            </div>
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">📊</div>
+                                <div style="font-weight:600;color:#7c3aed">管理流动</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">优化价值流</div>
+                            </div>
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">📝</div>
+                                <div style="font-weight:600;color:#7c3aed">明确规则</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">DoD/DoR</div>
+                            </div>
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">🔄</div>
+                                <div style="font-weight:600;color:#7c3aed">反馈循环</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">持续改进</div>
+                            </div>
+                            <div style="background:#faf5ff;padding:15px;border-radius:8px;border:1px solid #e9d5ff">
+                                <div style="font-size:24px;margin-bottom:8px">🧪</div>
+                                <div style="font-weight:600;color:#7c3aed">实验改进</div>
+                                <div style="font-size:12px;color:#666;margin-top:5px">Kaizen</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: '混合方法',
+                titleEn: 'Hybrid Approach',
+                icon: '🔀',
+                content: `
+                    <div style="margin-top:15px">
+                        <h4 style="color:#059669;margin-bottom:15px">常见混合模式</h4>
+                        <div style="display:grid;gap:15px">
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;border-left:4px solid #10b981">
+                                <div style="font-weight:600;color:#059669;margin-bottom:8px">💡 瀑布规划 + 敏捷执行</div>
+                                <div style="font-size:13px;color:#666">在传统组织中使用敏捷方法：高层规划采用瀑布式，执行阶段采用 Scrum 迭代</div>
+                            </div>
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;border-left:4px solid #10b981">
+                                <div style="font-weight:600;color:#059669;margin-bottom:8px">💡 敏捷开发 + 阶段门审批</div>
+                                <div style="font-size:13px;color:#666">开发团队使用敏捷，但在关键节点设置阶段门（Stage Gate）进行治理审查</div>
+                            </div>
+                            <div style="background:#f0fdf4;padding:15px;border-radius:8px;border-left:4px solid #10b981">
+                                <div style="font-weight:600;color:#059669;margin-bottom:8px">💡 硬件瀑布 + 软件敏捷</div>
+                                <div style="font-size:13px;color:#666">适用于软硬结合项目：硬件部分按瀑布执行，软件部分按敏捷迭代</div>
+                            </div>
+                        </div>
+                        <h4 style="color:#059669;margin-top:20px;margin-bottom:15px">何时选择混合</h4>
+                        <ul style="list-style:none;padding:0;font-size:13px;line-height:2">
+                            <li>✅ 组织文化偏传统但需要敏捷灵活性</li>
+                            <li>✅ 项目包含多种类型的工作（研发/市场/合规）</li>
+                            <li>✅ 监管要求严格的行业（金融/医疗/航空）</li>
+                            <li>✅ 团队敏捷成熟度不高，需要逐步过渡</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        // 案例分析数据 - 完整案例库
+        const caseStudies = [
+            {
+                id: 1,
+                title: '某银行数字化转型项目',
+                industry: '金融',
+                challenge: '传统核心系统老旧，无法满足数字化业务需求，但系统迁移风险极高',
+                solution: '采用双模 IT 策略：稳定核心系统保持瀑布式开发，创新业务线采用敏捷方法',
+                result: '18 个月完成转型，新业务上线速度提升 300%，核心系统零故障',
+                tags: ['混合方法', '双模 IT', '风险管理'],
+                difficulty: '困难'
+            },
+            {
+                id: 2,
+                title: '电商平台重构项目',
+                industry: '互联网',
+                challenge: '单体架构难以支撑业务增长，技术债务严重，团队效率低下',
+                solution: '微服务拆分 + Scrum 敏捷开发，按业务域划分团队，每 2 周迭代交付',
+                result: '6 个月完成核心服务拆分，部署频率从月提升到天，故障率下降 80%',
+                tags: ['Scrum', '微服务', 'DevOps'],
+                difficulty: '中等'
+            },
+            {
+                id: 3,
+                title: '医疗设备软件合规项目',
+                industry: '医疗',
+                challenge: 'FDA 合规要求严格，文档工作量大，但市场需求变化快',
+                solution: '敏捷开发 + 合规文档自动化，每个 Sprint 结束自动生成合规文档',
+                result: '顺利通过 FDA 认证，产品上市时间缩短 40%',
+                tags: ['合规', '敏捷', '自动化'],
+                difficulty: '困难'
+            },
+            {
+                id: 4,
+                title: '汽车制造 MES 系统',
+                industry: '制造业',
+                challenge: '多工厂协同需求复杂，生产环境不能中断',
+                solution: '看板方法管理需求流，分阶段灰度发布，建立快速回滚机制',
+                result: '覆盖 12 个工厂，系统可用性 99.9%，生产效率提升 25%',
+                tags: ['Kanban', '灰度发布', '高可用'],
+                difficulty: '中等'
+            },
+            {
+                id: 5,
+                title: '政府政务云平台',
+                industry: '政府',
+                challenge: '安全等级要求高，采购流程复杂，多供应商协作困难',
+                solution: 'SAFe 规模化敏捷框架，协调 8 个敏捷团队，统一 PI 规划',
+                result: '按期交付，支持 50+ 委办局业务，获数字政府创新奖',
+                tags: ['SAFe', '规模化敏捷', '多团队'],
+                difficulty: '困难'
+            },
+            {
+                id: 6,
+                title: '创业公司 MVP 开发',
+                industry: '创业',
+                challenge: '资源有限，需要快速验证商业模式',
+                solution: '精益创业 + 极限编程，每周迭代，持续 A/B 测试',
+                result: '3 个月上线 MVP，6 个月实现 PMF，获得 A 轮融资',
+                tags: ['精益创业', 'XP', 'MVP'],
+                difficulty: '简单'
+            },
+            {
+                id: 7,
+                title: '跨国 ERP 实施',
+                industry: '企业软件',
+                challenge: '20+ 国家，多种语言法规，业务流程差异大',
+                solution: '敏捷 + 瀑布混合：核心模块瀑布实施，本地化适配敏捷迭代',
+                result: '覆盖全球业务，本地化满意度 95%，投资回报周期缩短 30%',
+                tags: ['混合方法', '全球化', 'ERP'],
+                difficulty: '困难'
+            },
+            {
+                id: 8,
+                title: '游戏开发项目',
+                industry: '娱乐',
+                challenge: '创意需求变化快，技术实现复杂，上线时间紧迫',
+                solution: 'Scrum of Scrums 协调 5 个团队，建立自动化测试和 CI/CD',
+                result: '如期上线，首月用户破百万，应用商店 4.8 分',
+                tags: ['Scrum', 'SoS', 'CI/CD'],
+                difficulty: '中等'
+            },
+            {
+                id: 9,
+                title: '电信计费系统升级',
+                industry: '电信',
+                challenge: '7x24 小时不能中断，数据量 TB 级，迁移风险极高',
+                solution: '双轨运行 + 增量迁移，建立完整监控和应急体系',
+                result: '零中断完成迁移，处理性能提升 10 倍，成本降低 40%',
+                tags: ['双轨运行', '增量迁移', '高可用'],
+                difficulty: '困难'
+            },
+            {
+                id: 10,
+                title: '在线教育平台',
+                industry: '教育',
+                challenge: '疫情影响需求暴增，并发量从万级到百万级',
+                solution: '敏捷响应 + 云原生架构，弹性扩容，功能快速迭代',
+                result: '支撑千万级用户，系统稳定，业务增长 500%',
+                tags: ['云原生', '弹性扩容', '敏捷'],
+                difficulty: '中等'
+            },
+            {
+                id: 11,
+                title: '物流追踪系统',
+                industry: '物流',
+                challenge: 'IoT 设备种类繁多，数据实时性要求高，网络环境复杂',
+                solution: '看板管理需求，边缘计算 + 云端协同，分区域灰度上线',
+                result: '覆盖全国 3000+ 网点，追踪准确率 99.5%，时效提升 35%',
+                tags: ['IoT', 'Kanban', '边缘计算'],
+                difficulty: '中等'
+            },
+            {
+                id: 12,
+                title: '保险核心业务系统',
+                industry: '金融',
+                challenge: '遗留系统复杂，业务规则繁多，合规要求严格',
+                solution: '绞杀者模式渐进重构，Scrum 迭代交付，自动化测试保障质量',
+                result: '24 个月完成重构，技术债务清零，新业务上线周期从月缩短到周',
+                tags: ['重构', 'Scrum', '自动化测试'],
+                difficulty: '困难'
+            }
+        ];
+
+        // 打开敏捷模态框
+        function openAgileModal() {
+            const modal = document.getElementById('agileModalOverlay');
+            const body = document.getElementById('agileModalBody');
+
+            body.innerHTML = `
+                <div style="margin-bottom:25px">
+                    <p style="font-size:14px;color:#666;line-height:1.8">
+                        敏捷方法适用于需求变化快、复杂度高的项目。PMBOK 第 8 版强调裁剪适配，可根据项目特点选择纯敏捷、纯预测或混合方法。
+                    </p>
+                </div>
+                <div style="display:grid;gap:25px">
+                    ${agileApproaches.map(a => `
+                        <div style="background:#f8f9fa;padding:20px;border-radius:12px;border:1px solid #e9ecef">
+                            <h3 style="color:#059669;margin-bottom:15px;font-size:18px">${a.icon} ${a.title} | ${a.titleEn}</h3>
+                            ${a.content}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        // 关闭敏捷模态框
+        function closeAgileModal() {
+            document.getElementById('agileModalOverlay').style.display = 'none';
+        }
+
+        // 打开案例模态框
+        function openCaseModal() {
+            const modal = document.getElementById('caseModalOverlay');
+            const body = document.getElementById('caseModalBody');
+
+            // 按行业分组
+            const byIndustry = caseStudies.reduce((acc, c) => {
+                if (!acc[c.industry]) acc[c.industry] = [];
+                acc[c.industry].push(c);
+                return acc;
+            }, {});
+
+            body.innerHTML = `
+                <div style="margin-bottom:25px">
+                    <p style="font-size:14px;color:#666;line-height:1.8">
+                        真实项目案例库，涵盖多个行业的敏捷/混合/预测型项目实践。点击案例查看详情。
+                    </p>
+                </div>
+
+                <!-- 行业分类导航 -->
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px">
+                    <button onclick="renderAllCases()" style="padding:8px 16px;background:#8b5cf6;color:white;border:none;border-radius:20px;cursor:pointer;font-size:13px">全部</button>
+                    ${Object.keys(byIndustry).map(ind => `
+                        <button onclick="filterByIndustry('${ind}')" style="padding:8px 16px;background:#f3f4f6;color:#374151;border:none;border-radius:20px;cursor:pointer;font-size:13px">${ind}</button>
+                    `).join('')}
+                </div>
+
+                <!-- 案例列表 -->
+                <div id="caseList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:20px">
+                    ${renderCases(caseStudies)}
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        // 渲染案例
+        function renderCases(cases) {
+            return cases.map(c => `
+                <div style="background:#f8f9fa;padding:20px;border-radius:12px;border:1px solid #e9ecef;cursor:pointer" onclick="viewCase(${c.id})">
+                    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
+                        <h4 style="color:#1f2937;font-size:15px;margin:0">${c.title}</h4>
+                        <span style="font-size:11px;padding:4px 8px;background:${
+                            c.difficulty === '简单' ? '#d1fae5' : c.difficulty === '中等' ? '#fef3c7' : '#fee2e2'
+                        };color:${
+                            c.difficulty === '简单' ? '#059669' : c.difficulty === '中等' ? '#b45309' : '#dc2626'
+                        };border-radius:12px">${c.difficulty}</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+                        <span style="font-size:11px;padding:4px 8px;background:#e0e7ff;color:#3730a3;border-radius:12px">${c.industry}</span>
+                        ${c.tags.slice(0, 2).map(t => `<span style="font-size:11px;padding:4px 8px;background:#f3f4f6;color:#6b7280;border-radius:12px">${t}</span>`).join('')}
+                    </div>
+                    <p style="font-size:13px;color:#6b7280;line-height:1.6;margin:0">${c.challenge}</p>
+                    <div style="margin-top:12px;text-align:right">
+                        <span style="font-size:12px;color:#8b5cf6">点击查看详情 →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染全部案例
+        function renderAllCases() {
+            document.getElementById('caseList').innerHTML = renderCases(caseStudies);
+        }
+
+        // 按行业筛选
+        function filterByIndustry(industry) {
+            const cases = caseStudies.filter(c => c.industry === industry);
+            document.getElementById('caseList').innerHTML = renderCases(cases);
+        }
+
+        // 查看案例详情
+        function viewCase(id) {
+            const c = caseStudies.find(x => x.id === id);
+            const body = document.getElementById('caseModalBody');
+
+            body.innerHTML = `
+                <button onclick="openCaseModal()" style="margin-bottom:20px;padding:8px 16px;background:#f3f4f6;color:#374151;border:none;border-radius:8px;cursor:pointer;font-size:13px">← 返回列表</button>
+
+                <div style="background:linear-gradient(135deg,#f0fdf4,#ecfdf5);padding:25px;border-radius:12px;margin-bottom:20px">
+                    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:15px">
+                        <h2 style="color:#059669;font-size:20px;margin:0">${c.title}</h2>
+                        <span style="font-size:12px;padding:6px 12px;background:${
+                            c.difficulty === '简单' ? '#d1fae5' : c.difficulty === '中等' ? '#fef3c7' : '#fee2e2'
+                        };color:${
+                            c.difficulty === '简单' ? '#059669' : c.difficulty === '中等' ? '#b45309' : '#dc2626'
+                        };border-radius:20px;font-weight:600">难度：${c.difficulty}</span>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <span style="font-size:12px;padding:6px 12px;background:white;color:#374151;border-radius:20px;border:1px solid #e5e7eb">🏢 ${c.industry}</span>
+                        ${c.tags.map(t => `<span style="font-size:12px;padding:6px 12px;background:white;color:#6b7280;border-radius:20px;border:1px solid #e5e7eb">${t}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div style="display:grid;gap:20px">
+                    <div style="background:#fef2f2;border:1px solid #fecaca;padding:20px;border-radius:12px">
+                        <h3 style="color:#dc2626;font-size:15px;margin-bottom:10px">🔴 挑战 | Challenge</h3>
+                        <p style="color:#7f1d1d;line-height:1.8;font-size:14px">${c.challenge}</p>
+                    </div>
+
+                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:20px;border-radius:12px">
+                        <h3 style="color:#16a34a;font-size:15px;margin-bottom:10px">🟢 解决方案 | Solution</h3>
+                        <p style="color:#14532d;line-height:1.8;font-size:14px">${c.solution}</p>
+                    </div>
+
+                    <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:20px;border-radius:12px">
+                        <h3 style="color:#2563eb;font-size:15px;margin-bottom:10px">🔵 成果 | Results</h3>
+                        <p style="color:#1e3a8a;line-height:1.8;font-size:14px">${c.result}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 关闭案例模态框
+        function closeCaseModal() {
+            document.getElementById('caseModalOverlay').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            if (event.target.id === 'agileModalOverlay') closeAgileModal();
+            if (event.target.id === 'caseModalOverlay') closeCaseModal();
         }
 
         // 初始化
